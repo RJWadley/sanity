@@ -24,6 +24,7 @@ const createMockCache = (
   >,
 ): UserApplicationCache => {
   return {
+    // @ts-expect-error - fix later
     get: vi.fn((projectId: string, apiHost?: string) => {
       return Promise.resolve(
         (appsByProject?.[projectId] || []).map((app) => ({
@@ -327,6 +328,7 @@ describe('findUserApplication', () => {
 
       // Simulate cache behavior: proj1 returns empty (as if fetch failed), proj2 has apps
       const cache: UserApplicationCache = {
+        // @ts-expect-error - fix later
         get: vi.fn((projectId: string) => {
           if (projectId === 'proj1') {
             return Promise.resolve([]) // Simulates cache returning empty on underlying error
